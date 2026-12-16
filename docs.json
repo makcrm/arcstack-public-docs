@@ -28,6 +28,31 @@
                 "pages": []
               }
             ]
+          },
+          {
+            "tab": "API Docs",
+            "groups": [
+              {
+                "group": "Getting Started",
+                "pages": [
+                  "en/api/overview",
+                  "en/api/authentication",
+                  "en/api/pagination",
+                  "en/api/search",
+                  "en/api/idempotency",
+                  "en/api/errors"
+                ]
+              },
+              {
+                "group": "Endpoints",
+                "pages": [
+                  "en/api/account",
+                  "en/api/conversations",
+                  "en/api/customers",
+                  "en/api/tickets"
+                ]
+              }
+            ]
           }
         ]
       },

@@ -1,0 +1,49 @@
+---
+title: "Account and members"
+description: "Check your token and list the members of your workspace."
+---
+
+## Get the current token
+
+`GET /v1/me` · Requires at least one effective permission
+
+Returns details about the token and who it acts as. Call it first to confirm the workspace and check permissions.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/me" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN"
+```
+
+<ResponseField name="token" type="object">
+  The token's name, permissions, and expiry.
+</ResponseField>
+<ResponseField name="user" type="object">
+  The user the token acts as.
+</ResponseField>
+<ResponseField name="workspace" type="object">
+  The workspace the token belongs to.
+</ResponseField>
+<ResponseField name="role" type="string">
+  The user's role in the workspace.
+</ResponseField>
+
+## List members
+
+`GET /v1/members` · Requires `MEMBERS_READ`
+
+Returns the members who have joined the workspace.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/members" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN"
+```
+
+<ResponseField name="members" type="object[]">
+  Each member has a `userId`, display name, email, role, and avatar URL.
+</ResponseField>
+
+<Tip>
+  Use a member's `userId` to assign conversations and tickets, and to mention teammates with `@[<userId>]` in notes.
+</Tip>

@@ -1,0 +1,202 @@
+---
+title: "Tickets"
+description: "Create, update, and track internal tickets, and link them to conversations."
+---
+
+Tickets track internal work, such as a billing review, and can link to the conversations they relate to.
+
+<Note>
+  Ticket endpoints need ticket permissions. Call `GET /v1/me` to check them. `TICKETS_WRITE` requires `TICKETS_READ`, and `TICKETS_DELETE` requires `TICKETS_WRITE`.
+</Note>
+
+## The ticket object
+
+<ResponseField name="id" type="string">
+  Use this ID in ticket paths.
+</ResponseField>
+<ResponseField name="ticketNumber" type="integer" />
+<ResponseField name="title" type="string" />
+<ResponseField name="description" type="string" />
+<ResponseField name="type" type="object">
+  The ticket type's `id`, `name`, and `category`.
+</ResponseField>
+<ResponseField name="status" type="object">
+  The status's `id` and `name`.
+</ResponseField>
+<ResponseField name="assignee" type="object | null">
+  `userId` and `displayName`, or `null`. The same shape applies to `createdBy` and `updatedBy`.
+</ResponseField>
+<ResponseField name="conversationIds" type="string[]">
+  Linked conversations. Reading them requires `CONVERSATIONS_READ`.
+</ResponseField>
+<ResponseField name="resolvedAt" type="string | null" />
+<ResponseField name="createdAt" type="string" />
+<ResponseField name="updatedAt" type="string" />
+
+## List ticket types
+
+`GET /v1/ticket-types` · Requires `TICKETS_READ`
+
+Returns `ticketTypes` with `id`, `name`, `category`, and `description`.
+
+## List ticket statuses
+
+`GET /v1/ticket-statuses` · Requires `TICKETS_READ`
+
+Returns `ticketStatuses` with `id`, `name`, and `group`, in board order within each group.
+
+## List tickets
+
+`GET /v1/tickets` · Requires `TICKETS_READ`
+
+Returns active `tickets` and `pagination`, sorted by `createdAt desc` by default.
+
+<ParamField query="ticketNumber" type="integer">
+  Find a ticket by number, then use the returned `id` on detail routes.
+</ParamField>
+<ParamField query="ticketTypeId" type="string" />
+<ParamField query="ticketStatusId" type="string" />
+<ParamField query="assigneeId" type="string" />
+<ParamField query="createdById" type="string" />
+<ParamField query="conversationId" type="string">
+  Tickets linked to this conversation.
+</ParamField>
+<ParamField query="title" type="string">
+  Case-insensitive substring match.
+</ParamField>
+<ParamField query="createdAfter" type="string">
+  Inclusive ISO 8601 timestamp with a time zone.
+</ParamField>
+<ParamField query="createdBefore" type="string">
+  Inclusive ISO 8601 timestamp with a time zone.
+</ParamField>
+<ParamField query="sortBy" type="string" default="createdAt">
+  `createdAt`, `updatedAt`, or `ticketNumber`.
+</ParamField>
+<ParamField query="sortOrder" type="string" default="desc">
+  `asc` or `desc`.
+</ParamField>
+<ParamField query="limit" type="integer" default="25">
+  Results per page, up to 100. See [Pagination](/en/api/pagination).
+</ParamField>
+<ParamField query="cursor" type="string">
+  The `nextCursor` from the previous page.
+</ParamField>
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/tickets?ticketNumber=42" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN"
+```
+
+## Get a ticket
+
+`GET /v1/tickets/{id}` · Requires `TICKETS_READ`
+
+Returns `ticket`.
+
+## Create a ticket
+
+`POST /v1/tickets` · Requires `TICKETS_WRITE`
+
+Returns `201` with the new `ticket`.
+
+<ParamField header="Idempotency-Key" type="string">
+  A fresh UUID for each ticket. See [Idempotency](/en/api/idempotency).
+</ParamField>
+<ParamField body="title" type="string" required>
+  1–255 characters.
+</ParamField>
+<ParamField body="description" type="string" required>
+  Can't be empty.
+</ParamField>
+<ParamField body="ticketTypeId" type="string" required>
+  An ID from [List ticket types](#list-ticket-types).
+</ParamField>
+<ParamField body="ticketStatusId" type="string">
+  Defaults to the first status in the workspace's `TODO` group.
+</ParamField>
+<ParamField body="assigneeId" type="string">
+  The `userId` of a joined member from [`GET /v1/members`](/en/api/account#list-members).
+</ParamField>
+<ParamField body="conversationIds" type="string[]">
+  Up to 50 conversations to link.
+</ParamField>
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/tickets" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $REQUEST_ID" \
+  --data "{\"title\":\"Review duplicate charge\",\"description\":\"Customer reports two charges for the same order.\",\"ticketTypeId\":\"$TICKET_TYPE_ID\"}"
+```
+
+## Update a ticket
+
+`PATCH /v1/tickets/{id}` · Requires `TICKETS_WRITE`
+
+Update at least one of these fields. Returns the updated `ticket`. To change linked conversations, use [Link a conversation](#link-a-conversation).
+
+<ParamField body="title" type="string" />
+<ParamField body="description" type="string" />
+<ParamField body="ticketTypeId" type="string" />
+<ParamField body="ticketStatusId" type="string">
+  An ID from [List ticket statuses](#list-ticket-statuses).
+</ParamField>
+<ParamField body="assigneeId" type="string | null">
+  A joined member's `userId`, or `null` to unassign.
+</ParamField>
+
+## Link a conversation
+
+`POST /v1/tickets/{id}/conversations/{conversationId}` · Requires `TICKETS_WRITE`
+
+Send an empty body. Returns the updated `ticket`.
+
+## Unlink a conversation
+
+`DELETE /v1/tickets/{id}/conversations/{conversationId}` · Requires `TICKETS_WRITE`
+
+Returns the updated `ticket`, or `404` if the link doesn't exist.
+
+## List ticket notes
+
+`GET /v1/tickets/{id}/notes` · Requires `TICKETS_READ`
+
+Returns `notes` and `pagination`. The first page holds the newest batch, and notes on each page are ordered oldest first. `limit` defaults to 50.
+
+Each note has `id`, `ticketId`, `body`, `author`, `attachments`, and `createdAt`. `author` contains `userId` and `displayName`, or is `null`. Each attachment has an `id` for [Download a ticket attachment](#download-a-ticket-attachment).
+
+## Add a ticket note
+
+`POST /v1/tickets/{id}/notes` · Requires `TICKETS_WRITE`
+
+Adds a note that only your team can see. Returns `201` with the new `note`.
+
+<ParamField header="Idempotency-Key" type="string">
+  A fresh UUID for each note. See [Idempotency](/en/api/idempotency).
+</ParamField>
+<ParamField body="body" type="string" required>
+  Plain text, 1–5,000 characters after trimming. Mention up to 10 joined members with `@[<userId>]`.
+</ParamField>
+
+```json
+{ "body": "Please review the billing history." }
+```
+
+## Download a ticket attachment
+
+`GET /v1/tickets/{id}/attachments/{attachmentId}` · Requires `TICKETS_READ`
+
+Use an attachment ID from a ticket note. Returns `attachment` with metadata, `url`, and `expiresAt`. Fetch the returned URL without the ArcStack bearer header. ArcStack-signed URLs last five minutes.
+
+## Archive a ticket
+
+`DELETE /v1/tickets/{id}` · Requires `TICKETS_DELETE`
+
+Archives the ticket and returns `{"success":true}`.
+
+<Warning>
+  An archived ticket disappears from API lists right away, and requests for it return `404`. Workspace owners and admins can restore it from the dashboard's **Archived** view for 30 days. After that, it's permanently deleted.
+</Warning>

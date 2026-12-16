@@ -1,0 +1,70 @@
+---
+title: "Search"
+description: "Combine filters and match message text with search queries."
+---
+
+Use the search endpoints when a list filter isn't enough, such as matching message text or combining conditions with `AND` and `OR`.
+
+- `POST /v1/conversations/search`
+- `POST /v1/customers/search`
+
+## Request body
+
+<ParamField body="query" type="object" required>
+  A single filter, `{ "field": ..., "operator": ..., "value": ... }`, or an `AND` or `OR` group. A group's `value` is an array of filters or groups. Groups allow up to 15 entries each and two levels of nesting.
+</ParamField>
+
+<ParamField body="pagination" type="object">
+  <Expandable title="properties">
+    <ParamField body="perPage" type="integer" default="20">
+      Results per page, from 1 to 100.
+    </ParamField>
+    <ParamField body="startingAfter" type="string">
+      The `nextCursor` from the previous page. See [Pagination](/en/api/pagination).
+    </ParamField>
+  </Expandable>
+</ParamField>
+
+<ParamField body="sort" type="object">
+  Takes a `field` of `createdAt` or `updatedAt` and an `order` of `asc` or `desc`. Conversations default to `updatedAt desc`, and customers default to `createdAt desc`.
+</ParamField>
+
+## Fields and operators
+
+| Operator | Conversation fields | Customer fields |
+| --- | --- | --- |
+| `=`, `!=`, `IN`, `NIN` | `status`, `priority`, `source`, `assignedAgentId`, `customerId` | `type` |
+| `=`, `!=`, `~` | `title`, `customer.name`, `customer.email` | `email`, `name`, `phone`, `externalId` |
+| `~` | `parts.body` | |
+| `>`, `<` | `createdAt`, `updatedAt`, `waitingSince` | `createdAt`, `lastActiveAt`, `lastMessageAt` |
+
+- `~` is a case-insensitive substring match. A `parts.body` search needs at least three characters.
+- `IN` and `NIN` take arrays of 1–50 values.
+- Pass timestamps as ISO 8601 strings with a time zone.
+- To match a missing or present `assignedAgentId` or `customerId`, compare it with `null` using `=` or `!=`.
+- Searchable conversation sources are `CHAT`, `EMAIL`, `API`, `PHONE`, `SOCIAL`, and `OTHER`.
+
+## Examples
+
+Find open conversations with “refund” in a message by posting this body to `/v1/conversations/search`:
+
+```json
+{
+  "query": {
+    "operator": "AND",
+    "value": [
+      { "field": "status", "operator": "=", "value": "OPEN" },
+      { "field": "parts.body", "operator": "~", "value": "refund" }
+    ]
+  },
+  "pagination": { "perPage": 20 }
+}
+```
+
+Find a customer by email by posting this body to `/v1/customers/search`:
+
+```json
+{
+  "query": { "field": "email", "operator": "=", "value": "customer@example.com" }
+}
+```

@@ -1,0 +1,52 @@
+---
+title: "Pagination"
+description: "Page through lists and search results with cursors."
+---
+
+List and search endpoints return results one page at a time, with a `pagination` object that tells you how to fetch the next page.
+
+## Page size
+
+On list endpoints, set `limit` in the query string. The maximum is 100.
+
+| Results | Default `limit` |
+| --- | --- |
+| Conversations and customers | 20 |
+| Tickets | 25 |
+| Conversation parts and ticket notes | 50 |
+
+For example, this request lists up to ten open conversations:
+
+```http
+GET /v1/conversations?status=OPEN&limit=10
+```
+
+On [search endpoints](/en/api/search), set `pagination.perPage` in the JSON body instead. It defaults to 20 and accepts 1–100.
+
+## Next page
+
+Use `pagination.nextCursor` from the response to fetch the next page with the same filters and sort. Stop when `nextCursor` is `null`.
+
+- **List endpoints:** pass the cursor as the URL-encoded `cursor` query parameter.
+- **Search endpoints:** place the cursor in `pagination.startingAfter` in the JSON body.
+
+<CodeGroup>
+```bash List
+curl --fail-with-body --silent --show-error \
+  --get "$ARCSTACK_API_URL/v1/conversations" \
+  --data-urlencode "status=OPEN" \
+  --data-urlencode "cursor=$NEXT_CURSOR" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN"
+```
+
+```json Search body
+{
+  "query": { "field": "status", "operator": "=", "value": "OPEN" },
+  "pagination": { "perPage": 20, "startingAfter": "<nextCursor>" }
+}
+```
+</CodeGroup>
+
+## Threads and notes
+
+Conversation parts and ticket notes page from newest to oldest. The first page holds the newest batch, and the items on each page are ordered oldest first.

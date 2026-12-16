@@ -1,0 +1,62 @@
+---
+title: "Customers"
+description: "Find, read, and update customer profiles."
+---
+
+## List customers
+
+`GET /v1/customers` · Requires `CUSTOMERS_READ`
+
+Returns `customers` and `pagination`, with the most recently active customers first.
+
+<ParamField query="name" type="string">
+  Case-insensitive partial match on the name.
+</ParamField>
+<ParamField query="email" type="string">
+  Case-insensitive partial match on the email.
+</ParamField>
+<ParamField query="limit" type="integer" default="20">
+  Results per page, up to 100. See [Pagination](/en/api/pagination).
+</ParamField>
+<ParamField query="cursor" type="string">
+  The `nextCursor` from the previous page.
+</ParamField>
+
+## Search customers
+
+`POST /v1/customers/search` · Requires `CUSTOMERS_READ`
+
+Send a JSON search query on profile or activity fields. Returns `customers` and `pagination`. See [Search](/en/api/search) for fields and operators.
+
+```json
+{
+  "query": { "field": "email", "operator": "=", "value": "customer@example.com" }
+}
+```
+
+## Get a customer
+
+`GET /v1/customers/{id}` · Requires `CUSTOMERS_READ`
+
+Returns `customer` with profile fields, conversation count, and activity timestamps.
+
+## Update a customer
+
+`PATCH /v1/customers/{id}` · Requires `CUSTOMERS_WRITE`
+
+Updates one or more profile fields and returns the updated `customer`. Set any field except `type` to `null` to clear it.
+
+<ParamField body="email" type="string | null" />
+<ParamField body="name" type="string | null" />
+<ParamField body="phone" type="string | null" />
+<ParamField body="type" type="string">
+  `VISITOR`, `LEAD`, or `USER`. Can't be cleared.
+</ParamField>
+<ParamField body="company" type="string | null" />
+<ParamField body="location" type="string | null" />
+<ParamField body="jobTitle" type="string | null" />
+<ParamField body="externalId" type="string | null" />
+
+```json
+{ "name": "Avery Chen", "type": "LEAD" }
+```

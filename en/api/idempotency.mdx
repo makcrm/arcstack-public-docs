@@ -1,0 +1,33 @@
+---
+title: "Idempotency"
+description: "Retry write requests safely without creating duplicates."
+---
+
+Requests that create something, such as a reply, a note, or a ticket, accept an `Idempotency-Key` header. If a request times out, retrying it with the same key returns the existing result instead of creating a duplicate.
+
+## Endpoints that take a key
+
+- `POST /v1/conversations/{id}/reply`
+- `POST /v1/conversations/{id}/notes`
+- `POST /v1/tickets`
+- `POST /v1/tickets/{id}/notes`
+
+## Use a key
+
+1. Generate a fresh UUID for each new message, note, or ticket.
+2. Send it in the `Idempotency-Key` header.
+3. If the request times out, retry with the same token, UUID, path, and body.
+
+```bash
+REQUEST_ID=$(uuidgen)
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/conversations/$CONVERSATION_ID/notes" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $REQUEST_ID" \
+  --data '{"body":"Please review this refund."}'
+```
+
+<Warning>
+  Don't reuse a key for a different request. Sending the same key with a different body can return `422 IDEMPOTENCY_KEY_REUSED`.
+</Warning>

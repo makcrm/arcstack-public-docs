@@ -1,0 +1,50 @@
+---
+title: "Authentication"
+description: "Authenticate API requests with a personal access token."
+---
+
+Every ArcStack API request uses a personal access token. The token starts with `arc_pat_` and identifies both the workspace and the user you act as, so requests take no workspace ID.
+
+## Create a token
+
+A workspace owner or admin can create a token under **Settings → Account → Access Tokens**. The workspace needs API access enabled and an active paid subscription.
+
+<Warning>
+  Treat a token like a password. Keep it in your runtime secret store or an environment variable, and never commit it to source control.
+</Warning>
+
+## Send the token
+
+Send the token as a bearer token on each request. Add `Content-Type: application/json` when the request has a JSON body.
+
+```http
+Authorization: Bearer arc_pat_...
+Content-Type: application/json
+```
+
+## Check your access
+
+Start with `GET /v1/me` to confirm the workspace and see the token's effective permissions before making other calls.
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/me" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN"
+```
+
+The response includes the token's name, permissions, and expiry, plus the `user`, `workspace`, and `role` it acts as. See [Account and members](/en/api/account#get-the-current-token).
+
+## Permissions
+
+Each endpoint needs a permission. A request without it returns `403`.
+
+| Permission | Allows |
+| --- | --- |
+| `MEMBERS_READ` | List workspace members. |
+| `CONVERSATIONS_READ` | Read and search conversations, their parts, and attachments. |
+| `CONVERSATIONS_WRITE` | Reply, add notes, and update conversations. |
+| `CUSTOMERS_READ` | Read and search customers. |
+| `CUSTOMERS_WRITE` | Update customer profiles. |
+| `TICKETS_READ` | Read tickets, ticket types, ticket statuses, and ticket notes. |
+| `TICKETS_WRITE` | Create and update tickets, link conversations, and add ticket notes. Requires `TICKETS_READ`. |
+| `TICKETS_DELETE` | Archive tickets. Requires `TICKETS_WRITE`. |

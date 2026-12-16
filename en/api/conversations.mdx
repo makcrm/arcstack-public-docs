@@ -1,0 +1,167 @@
+---
+title: "Conversations"
+description: "Read and search conversations, reply to customers, add notes, and update conversations."
+---
+
+A conversation is a thread with a customer. Its messages, internal notes, and system events are called **parts**.
+
+## List conversations
+
+`GET /v1/conversations` · Requires `CONVERSATIONS_READ`
+
+Returns `conversations` and `pagination`, sorted by `updatedAt desc` by default.
+
+<ParamField query="status" type="string">
+  Filter by status: `OPEN`, `CLOSED`, `SNOOZED`, or `ARCHIVED`.
+</ParamField>
+<ParamField query="priority" type="string">
+  Filter by priority: `LOW`, `NORMAL`, `HIGH`, or `URGENT`.
+</ParamField>
+<ParamField query="source" type="string">
+  Filter by source, such as `CHAT` or `EMAIL`.
+</ParamField>
+<ParamField query="assignedAgentId" type="string">
+  Filter by the assigned member's `userId`.
+</ParamField>
+<ParamField query="customerId" type="string">
+  Filter by customer.
+</ParamField>
+<ParamField query="search" type="string">
+  Match the title or the customer's name or email.
+</ParamField>
+<ParamField query="sortBy" type="string" default="updatedAt">
+  `createdAt`, `updatedAt`, or `waitingSince`.
+</ParamField>
+<ParamField query="sortOrder" type="string" default="desc">
+  `asc` or `desc`.
+</ParamField>
+<ParamField query="limit" type="integer" default="20">
+  Results per page, up to 100. See [Pagination](/en/api/pagination).
+</ParamField>
+<ParamField query="cursor" type="string">
+  The `nextCursor` from the previous page.
+</ParamField>
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/conversations?status=OPEN&limit=10" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN"
+```
+
+## Search conversations
+
+`POST /v1/conversations/search` · Requires `CONVERSATIONS_READ`
+
+Send a JSON search query to combine filters or match message text. Returns `conversations` and `pagination`. See [Search](/en/api/search) for fields, operators, and examples.
+
+## Get a conversation
+
+`GET /v1/conversations/{id}` · Requires `CONVERSATIONS_READ`
+
+Returns `conversation` with its status, priority, source, customer, assignee, and timestamps. To read the messages, use [List parts](#list-parts).
+
+## List parts
+
+`GET /v1/conversations/{id}/parts` · Requires `CONVERSATIONS_READ`
+
+Returns `parts` and `pagination`. Parts include messages, internal notes, and system events, with author and attachment metadata.
+
+The first page holds the newest batch, and parts on each page are ordered oldest first. `limit` defaults to 50.
+
+## Get the email HTML of a part
+
+`GET /v1/conversations/{id}/parts/{partId}/html` · Requires `CONVERSATIONS_READ`
+
+Returns `html` with the original email HTML, or `null` when the part has no HTML.
+
+## List attachments
+
+`GET /v1/conversations/{id}/attachments` · Requires `CONVERSATIONS_READ`
+
+Returns `attachments` with IDs, part IDs, filenames, types, and sizes.
+
+## Download an attachment
+
+`GET /v1/attachments/{id}` · Requires `CONVERSATIONS_READ`
+
+Returns `attachment` with metadata plus `url` and `expiresAt` fields. Fetch the returned URL in a separate request, without the ArcStack bearer header.
+
+- ArcStack-signed URLs last five minutes.
+- Provider-hosted URLs can have a `null` expiry.
+- `url` is `null` when no download is available.
+
+## Reply to a customer
+
+`POST /v1/conversations/{id}/reply` · Requires `CONVERSATIONS_WRITE`
+
+Sends a customer-facing reply in chat or email. Returns `201` with the new `part`.
+
+<ParamField header="Idempotency-Key" type="string">
+  A fresh UUID for each reply. See [Idempotency](/en/api/idempotency).
+</ParamField>
+<ParamField body="body" type="string" required>
+  Plain text, 1–5,000 characters after trimming.
+</ParamField>
+
+```bash
+curl --fail-with-body --silent --show-error \
+  "$ARCSTACK_API_URL/v1/conversations/$CONVERSATION_ID/reply" \
+  -H "Authorization: Bearer $ARCSTACK_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $REQUEST_ID" \
+  --data '{"body":"Thanks for reaching out. I am looking into this."}'
+```
+
+<Note>
+  Social channels, including Instagram, can't receive API replies. These conversations return `CHANNEL_NOT_AVAILABLE`.
+</Note>
+
+## Add an internal note
+
+`POST /v1/conversations/{id}/notes` · Requires `CONVERSATIONS_WRITE`
+
+Adds a note that only your team can see. Returns `201` with the new `part`.
+
+<ParamField header="Idempotency-Key" type="string">
+  A fresh UUID for each note. See [Idempotency](/en/api/idempotency).
+</ParamField>
+<ParamField body="body" type="string" required>
+  Plain text, 1–5,000 characters after trimming. To mention a teammate, insert `@[<userId>]` with an ID from [`GET /v1/members`](/en/api/account#list-members).
+</ParamField>
+
+```json
+{ "body": "Please review this refund." }
+```
+
+## Update a conversation
+
+`PATCH /v1/conversations/{id}` · Requires `CONVERSATIONS_WRITE`
+
+Updates one or more fields and returns the updated `conversation`.
+
+<ParamField body="status" type="string">
+  `OPEN`, `CLOSED`, `SNOOZED`, or `ARCHIVED`. `SNOOZED` needs a `snoozedUntil` in the future.
+</ParamField>
+<ParamField body="priority" type="string">
+  `LOW`, `NORMAL`, `HIGH`, or `URGENT`.
+</ParamField>
+<ParamField body="assignedAgentId" type="string | null">
+  A member's `userId`, or `null` to unassign.
+</ParamField>
+<ParamField body="snoozedUntil" type="string">
+  An ISO 8601 timestamp for when the snooze ends.
+</ParamField>
+
+<CodeGroup>
+```json Close
+{ "status": "CLOSED" }
+```
+
+```json Reopen
+{ "status": "OPEN" }
+```
+
+```json Snooze
+{ "status": "SNOOZED", "snoozedUntil": "2027-01-05T09:00:00Z" }
+```
+</CodeGroup>

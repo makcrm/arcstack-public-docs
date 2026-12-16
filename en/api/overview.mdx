@@ -1,0 +1,60 @@
+---
+title: "API overview"
+description: "Read and search your inbox, reply to customers, and manage tickets with the ArcStack API."
+---
+
+The ArcStack API gives you programmatic access to a workspace. With a personal access token you can:
+
+- Read and search conversations, including every message, internal note, and attachment.
+- Reply to customers and add internal notes.
+- Update a conversation's status, priority, assignee, or snooze time.
+- Read, search, and update customer profiles.
+- Create and manage internal tickets.
+
+## Base URL
+
+Send requests to the base URL supplied with your token. The production base URL is:
+
+```text
+https://d3tl1nuyq9i3ha.cloudfront.net
+```
+
+All paths in these docs start with `/v1`. Request and response bodies use JSON.
+
+## Quickstart
+
+<Steps>
+  <Step title="Create a token">
+    A workspace owner or admin creates a token under **Settings → Account → Access Tokens**. See [Authentication](/en/api/authentication) for the requirements.
+  </Step>
+  <Step title="Store the token">
+    Keep the token in your runtime secret store or an environment variable, such as `ARCSTACK_TOKEN`.
+  </Step>
+  <Step title="Verify access">
+    Call `GET /v1/me` to confirm the workspace and see which permissions the token has.
+
+    ```bash
+    ARCSTACK_API_URL=https://d3tl1nuyq9i3ha.cloudfront.net
+    curl --fail-with-body --silent --show-error \
+      "$ARCSTACK_API_URL/v1/me" \
+      -H "Authorization: Bearer $ARCSTACK_TOKEN"
+    ```
+  </Step>
+</Steps>
+
+## Explore the API
+
+<CardGroup cols={2}>
+  <Card title="Account and members" icon="user" href="/en/api/account">
+    Check your token and list workspace members.
+  </Card>
+  <Card title="Conversations" icon="comments" href="/en/api/conversations">
+    Read threads, reply, add notes, and update conversations.
+  </Card>
+  <Card title="Customers" icon="address-book" href="/en/api/customers">
+    Find and update customer profiles.
+  </Card>
+  <Card title="Tickets" icon="ticket" href="/en/api/tickets">
+    Create, update, and track internal tickets.
+  </Card>
+</CardGroup>
