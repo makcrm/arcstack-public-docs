@@ -5,7 +5,7 @@
   "colors": {
     "primary": "#6B41B8",
     "light": "#C9A4E8",
-    "dark": "#2E1B7A" 
+    "dark": "#2E1B7A"
   },
   "navigation": {
     "languages": [
@@ -13,11 +13,13 @@
         "language": "en",
         "tabs": [
           {
-            "tab": "Messenger Guides",
+            "tab": "Dashboard",
             "groups": [
               {
                 "group": "Getting Started",
-                "pages": ["en/getting-started/introduction"]
+                "pages": [
+                  "en/getting-started/introduction"
+                ]
               },
               {
                 "group": "Core Concepts",
@@ -26,6 +28,39 @@
               {
                 "group": "Guides",
                 "pages": []
+              }
+            ]
+          },
+          {
+            "tab": "Chat Widget",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "en/chat-widget/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Messenger",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "en/messenger/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Taskboard",
+            "groups": [
+              {
+                "group": "Overview",
+                "pages": [
+                  "en/taskboard/overview"
+                ]
               }
             ]
           },
@@ -60,11 +95,13 @@
         "language": "fr",
         "tabs": [
           {
-            "tab": "Messenger Guides",
+            "tab": "Dashboard",
             "groups": [
               {
                 "group": "Démarrage",
-                "pages": ["fr/getting-started/introduction"]
+                "pages": [
+                  "fr/getting-started/introduction"
+                ]
               },
               {
                 "group": "Concepts Clés",
@@ -75,6 +112,39 @@
                 "pages": []
               }
             ]
+          },
+          {
+            "tab": "Chat Widget",
+            "groups": [
+              {
+                "group": "Aperçu",
+                "pages": [
+                  "fr/chat-widget/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Messenger",
+            "groups": [
+              {
+                "group": "Aperçu",
+                "pages": [
+                  "fr/messenger/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Taskboard",
+            "groups": [
+              {
+                "group": "Aperçu",
+                "pages": [
+                  "fr/taskboard/overview"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -82,11 +152,13 @@
         "language": "es",
         "tabs": [
           {
-            "tab": "Messenger Guides",
+            "tab": "Dashboard",
             "groups": [
               {
                 "group": "Comenzar",
-                "pages": ["es/getting-started/introduction"]
+                "pages": [
+                  "es/getting-started/introduction"
+                ]
               },
               {
                 "group": "Conceptos Clave",
@@ -97,6 +169,39 @@
                 "pages": []
               }
             ]
+          },
+          {
+            "tab": "Chat Widget",
+            "groups": [
+              {
+                "group": "Descripción general",
+                "pages": [
+                  "es/chat-widget/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Messenger",
+            "groups": [
+              {
+                "group": "Descripción general",
+                "pages": [
+                  "es/messenger/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Taskboard",
+            "groups": [
+              {
+                "group": "Descripción general",
+                "pages": [
+                  "es/taskboard/overview"
+                ]
+              }
+            ]
           }
         ]
       },
@@ -104,11 +209,13 @@
         "language": "zh",
         "tabs": [
           {
-            "tab": "Messenger Guides",
+            "tab": "Dashboard",
             "groups": [
               {
                 "group": "入门指南",
-                "pages": ["zh/getting-started/introduction"]
+                "pages": [
+                  "zh/getting-started/introduction"
+                ]
               },
               {
                 "group": "核心概念",
@@ -117,6 +224,39 @@
               {
                 "group": "使用指南",
                 "pages": []
+              }
+            ]
+          },
+          {
+            "tab": "Chat Widget",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "zh/chat-widget/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Messenger",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "zh/messenger/overview"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Taskboard",
+            "groups": [
+              {
+                "group": "概览",
+                "pages": [
+                  "zh/taskboard/overview"
+                ]
               }
             ]
           }
@@ -152,15 +292,15 @@
   },
   "contextual": {
     "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
   },
   "footer": {
     "socials": {
