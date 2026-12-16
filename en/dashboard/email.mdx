@@ -1,0 +1,57 @@
+---
+title: "Connect your email"
+description: "Receive and reply to customer email from your ArcStack inbox."
+---
+
+Connect your support address, such as `support@yourcompany.com`, so customer emails arrive in [Messenger](/en/messenger/overview) and your replies go out from that address.
+
+## Before you start
+
+- You need the **Owner** or **Admin** role.
+- Your workspace needs a paid plan. See [Billing and plans](/en/dashboard/billing).
+- You need an address on your own domain. Personal addresses such as Gmail, Outlook, or Yahoo can't be used.
+- You need access to your domain's DNS settings and to the mailbox's forwarding settings.
+
+Each workspace can connect one email address.
+
+## Connect your address
+
+Open **Settings → Workspace → Integrations → Email** and click **New email address**.
+
+<Steps>
+  <Step title="Enter your support address">
+    Enter the address customers email, such as `support@yourcompany.com`, and click **Start setup**.
+  </Step>
+  <Step title="Authenticate your domain">
+    ArcStack shows 2 DNS records: a **TXT** record for DKIM and a **CNAME** record for the return path. Add both at your DNS provider, using the copy buttons for the **Host** and **Value**. Then click **Check authentication**.
+
+    <Tip>
+      DNS changes can take time to spread. If the check fails at first, wait a few minutes and try again.
+    </Tip>
+  </Step>
+  <Step title="Forward incoming email">
+    In your email provider, set up forwarding from your support address to the forwarding address ArcStack shows. Then click **Send verification email**. ArcStack checks for the email for up to 5 minutes.
+  </Step>
+  <Step title="Done">
+    When you see **Email connected**, new emails to your support address arrive in your inbox.
+  </Step>
+</Steps>
+
+## Check your setup
+
+Your address appears under **Domains & Addresses** with its status:
+
+| Status | Meaning |
+| --- | --- |
+| **Authenticated** | Your DNS records are in place. |
+| **Needs authentication** | ArcStack can't find your DNS records yet. Check them at your DNS provider. |
+| **Verified** | Forwarding works. |
+| **Awaiting verification** | ArcStack hasn't received the verification email yet. Check your forwarding rule. |
+| **Active** | The address is sending and receiving. |
+| **Off** | The address isn't in use. |
+
+If replies are blocked in the inbox because your domain isn't verified, come back here to finish setup.
+
+## Remove your email
+
+Click **Remove email configuration**. This disconnects the address from ArcStack, but it doesn't remove your DNS records or your forwarding rule. Remove those at your DNS and email providers.

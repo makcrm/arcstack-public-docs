@@ -1,0 +1,55 @@
+---
+title: "Access tokens"
+description: "Create personal access tokens so tools like Claude or Codex can use the ArcStack API for you."
+---
+
+A personal access token lets a tool or script use the [ArcStack API](/en/api/overview) as you, in one workspace.
+
+## Before you start
+
+- You need the **Owner** or **Admin** role.
+- Your workspace needs API access and an active paid subscription.
+
+Each workspace can have up to 10 tokens.
+
+## Create a token
+
+<Steps>
+  <Step title="Open Access Tokens">
+    Go to **Settings → Account → Access Tokens** and click **Create token**.
+  </Step>
+  <Step title="Name it">
+    Give the token a name that says what uses it, such as `Claude inbox triage`.
+  </Step>
+  <Step title="Choose the workspace and access">
+    Pick the workspace, then choose what the token can do:
+
+    | Resource | Options |
+    | --- | --- |
+    | **Conversations** | No access, Read-only, or Read and write |
+    | **Customers** | No access, Read-only, or Read and write |
+    | **Team members** | No access or Read-only |
+
+    A token can never do more than your own role allows.
+  </Step>
+  <Step title="Set an expiration">
+    Choose 7, 30, 60, or 90 days, a **Custom date**, or **No expiration**. The default is 30 days.
+  </Step>
+  <Step title="Confirm and copy">
+    Confirm it's you, then copy the token.
+  </Step>
+</Steps>
+
+<Warning>
+  You can only see the token once. Copy it right away and store it somewhere safe, like a password manager or your tool's secret settings. Treat it like a password.
+</Warning>
+
+## Manage tokens
+
+The token list shows each token's workspace, access, expiry, and when it was last used.
+
+- **Edit**: rename a token or change its access. You can't move it to another workspace.
+- **Regenerate token**: creates a new secret with a new expiration. The old secret stops working right away, so update your tool with the new one.
+- **Delete**: removes the token for good. Anything using it stops working.
+
+To learn how to use a token, see [API authentication](/en/api/authentication).

@@ -18,16 +18,30 @@
               {
                 "group": "Getting Started",
                 "pages": [
-                  "en/getting-started/introduction"
+                  "en/getting-started/introduction",
+                  "en/dashboard/create-account"
                 ]
               },
               {
-                "group": "Core Concepts",
-                "pages": []
+                "group": "Your account",
+                "pages": [
+                  "en/dashboard/profile",
+                  "en/dashboard/access-tokens"
+                ]
               },
               {
-                "group": "Guides",
-                "pages": []
+                "group": "Workspace",
+                "pages": [
+                  "en/dashboard/workspace-settings",
+                  "en/dashboard/team",
+                  "en/dashboard/billing"
+                ]
+              },
+              {
+                "group": "Channels",
+                "pages": [
+                  "en/dashboard/email"
+                ]
               }
             ]
           },
