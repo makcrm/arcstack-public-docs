@@ -54,9 +54,18 @@
             "tab": "Messenger",
             "groups": [
               {
-                "group": "Overview",
+                "group": "Get started",
                 "pages": [
                   "en/messenger/overview"
+                ]
+              },
+              {
+                "group": "Work in the inbox",
+                "pages": [
+                  "en/messenger/reply",
+                  "en/messenger/notes-and-mentions",
+                  "en/messenger/manage-conversations",
+                  "en/messenger/customer-details"
                 ]
               }
             ]
