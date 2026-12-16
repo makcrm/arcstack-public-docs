@@ -129,11 +129,6 @@
           "anchor": "Pricing",
           "href": "https://arcstack.ca/pricing",
           "icon": "comment-dollar"
-        },
-        {
-          "anchor": "Testimonials",
-          "href": "https://arcstack.ca/testimonials",
-          "icon": "face-laugh-beam"
         }
       ]
     }
