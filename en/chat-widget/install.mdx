@@ -1,0 +1,78 @@
+---
+title: "Install the widget"
+description: "Add the ArcStack Chat Widget to your website with a snippet, Shopify, or WordPress."
+---
+
+The widget loads asynchronously, so it doesn't slow down your pages.
+
+## Get your snippet
+
+<Steps>
+  <Step title="Open the install screen">
+    Go to **Settings → Workspace → Widget** and click **Add to your website**.
+  </Step>
+  <Step title="Choose your platform">
+    Pick **JavaScript**, **Shopify**, or **WordPress**, then copy the snippet. It already includes your workspace ID.
+  </Step>
+</Steps>
+
+The snippet looks like this, with your own workspace ID in place of `YOUR_WORKSPACE_ID`:
+
+```html
+<script>
+  window.arcstackSettings = { workspace_id: "YOUR_WORKSPACE_ID" };
+  (function () {var a=(window.Arcstack=window.Arcstack||function(){(a.q=a.q||[]).push(arguments)});var s=document.createElement("script");s.src="https://d13lo4m40rmjc.cloudfront.net/widget.js";s.async=true;document.head.appendChild(s);})();
+</script>
+```
+
+<Tip>
+  Copy the snippet from ArcStack rather than from this page, so your workspace ID is filled in for you. You can also copy the ID on its own from the **Workspace ID** field on the install screen.
+</Tip>
+
+## Add it to your site
+
+<Tabs>
+  <Tab title="JavaScript">
+    Paste the snippet just before the closing `</body>` tag on every page where you want the widget to appear.
+
+    If your site uses a shared layout or template, add it there once to cover every page.
+  </Tab>
+  <Tab title="Shopify">
+    1. In Shopify, go to **Online Store → Themes** and click **Customize**.
+    2. In the **Footer** section, click **Add block** and choose **Custom Liquid**.
+    3. Paste the snippet into the block.
+    4. Click **Save**.
+  </Tab>
+  <Tab title="WordPress">
+    1. Install and activate the **WPCode Lite** plugin.
+    2. Go to **Code Snippets → Header & Footer**.
+    3. Paste the snippet into the **Footer** field.
+    4. Click **Save Changes**.
+  </Tab>
+</Tabs>
+
+## Check that it works
+
+Open your website in a new browser window. The launcher appears in the corner you chose. Send a test message, and it shows up in your ArcStack inbox as a **Messenger** conversation.
+
+If the launcher doesn't appear:
+
+- Make sure the snippet is on the page you're viewing.
+- If you added allowed origins, make sure your site's origin is on the list. See [Restrict allowed origins](/en/chat-widget/allowed-origins).
+
+## Control the widget from your code
+
+After the snippet runs, you can open and close the widget from your own buttons or scripts with `window.Arcstack`:
+
+| Command | What it does |
+| --- | --- |
+| `Arcstack("open")` | Opens the messenger. |
+| `Arcstack("close")` | Closes the messenger. |
+| `Arcstack("toggle")` | Opens the messenger if it's closed, and closes it if it's open. |
+| `Arcstack("destroy")` | Removes the widget from the page. |
+
+For example, to open the widget from a **Contact us** link:
+
+```html
+<a href="#" onclick="Arcstack('open'); return false;">Contact us</a>
+```

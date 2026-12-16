@@ -1,0 +1,41 @@
+---
+title: "Restrict allowed origins"
+description: "Choose which websites can load your Chat Widget."
+---
+
+By default, any website can embed your widget. Add allowed origins so only your own sites can use it.
+
+<Warning>
+  Until you add the first origin, the widget stays open to any website. Once the list has at least one entry, only the origins on the list can load it.
+</Warning>
+
+## Add an origin
+
+<Steps>
+  <Step title="Open Security">
+    Go to **Settings → Workspace → Widget** and open the **Security** section.
+  </Step>
+  <Step title="Enter your website">
+    Under **Allowed Origins**, enter the origin of your site, such as `https://example.com`, and click **Add**.
+  </Step>
+</Steps>
+
+The change saves right away. You don't need to click **Save & apply**.
+
+An origin is the scheme and host of your site, plus the port if it uses one. Add each version of your site that should show the widget. For example, `https://example.com` and `https://www.example.com` are different origins, and so is a staging site such as `https://staging.example.com`.
+
+## Remove an origin
+
+Click the trash icon next to the origin. It's removed right away, without a confirmation step.
+
+<Note>
+  If you remove the last origin, the widget becomes open to any website again.
+</Note>
+
+## Troubleshooting
+
+| Message | What to do |
+| --- | --- |
+| **Enter an origin before adding it.** | Type an origin into the field first. |
+| **Enter a valid website origin and try again.** | Use the full origin, including `https://`, such as `https://example.com`. |
+| **This website origin has already been added.** | The origin is already on the list. No change is needed. |

@@ -35,9 +35,17 @@
             "tab": "Chat Widget",
             "groups": [
               {
-                "group": "Overview",
+                "group": "Get started",
                 "pages": [
-                  "en/chat-widget/overview"
+                  "en/chat-widget/overview",
+                  "en/chat-widget/install"
+                ]
+              },
+              {
+                "group": "Configure",
+                "pages": [
+                  "en/chat-widget/customize",
+                  "en/chat-widget/allowed-origins"
                 ]
               }
             ]
