@@ -7,6 +7,9 @@
     "light": "#C9A4E8",
     "dark": "#2E1B7A"
   },
+  "icons": {
+    "library": "lucide"
+  },
   "navigation": {
     "languages": [
       {
@@ -48,7 +51,7 @@
           },
           {
             "tab": "Chat Widget",
-            "icon": "comment-dots",
+            "icon": "message-circle-more",
             "groups": [
               {
                 "group": "Get started",
@@ -89,7 +92,7 @@
           },
           {
             "tab": "Taskboard",
-            "icon": "table-columns",
+            "icon": "square-kanban",
             "groups": [
               {
                 "group": "Get started",
@@ -167,7 +170,7 @@
           },
           {
             "tab": "Chat Widget",
-            "icon": "comment-dots",
+            "icon": "message-circle-more",
             "groups": [
               {
                 "group": "Aperçu",
@@ -191,7 +194,7 @@
           },
           {
             "tab": "Taskboard",
-            "icon": "table-columns",
+            "icon": "square-kanban",
             "groups": [
               {
                 "group": "Aperçu",
@@ -228,7 +231,7 @@
           },
           {
             "tab": "Chat Widget",
-            "icon": "comment-dots",
+            "icon": "message-circle-more",
             "groups": [
               {
                 "group": "Descripción general",
@@ -252,7 +255,7 @@
           },
           {
             "tab": "Taskboard",
-            "icon": "table-columns",
+            "icon": "square-kanban",
             "groups": [
               {
                 "group": "Descripción general",
@@ -289,7 +292,7 @@
           },
           {
             "tab": "Chat Widget",
-            "icon": "comment-dots",
+            "icon": "message-circle-more",
             "groups": [
               {
                 "group": "概览",
@@ -313,7 +316,7 @@
           },
           {
             "tab": "Taskboard",
-            "icon": "table-columns",
+            "icon": "square-kanban",
             "groups": [
               {
                 "group": "概览",
@@ -331,7 +334,7 @@
         {
           "anchor": "Pricing",
           "href": "https://arcstack.ca/pricing",
-          "icon": "comment-dollar"
+          "icon": "circle-dollar-sign"
         }
       ]
     }
@@ -345,7 +348,7 @@
       {
         "label": "Email support",
         "href": "mailto:support@arcstack.ca",
-        "icon": "envelope"
+        "icon": "mail"
       }
     ],
     "primary": {
