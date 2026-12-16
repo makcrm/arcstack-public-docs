@@ -4,8 +4,8 @@
   "name": "ArcStack Technologies",
   "colors": {
     "primary": "#6B41B8",
-    "light": "#C9A4E8",
-    "dark": "#2E1B7A"
+    "light": "#9A78E6",
+    "dark": "#6B41B8"
   },
   "icons": {
     "library": "lucide"
@@ -381,7 +381,8 @@
   },
   "background": {
     "color": {
-      "dark": "#232323"
+      "light": "#FAFAFA",
+      "dark": "#1F1F1F"
     }
   },
   "favicon": {
