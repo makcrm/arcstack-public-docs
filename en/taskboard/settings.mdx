@@ -1,0 +1,70 @@
+---
+title: "Taskboard settings"
+description: "Set your ticket prefix and manage ticket types and statuses."
+---
+
+Open **Settings → Workspace → Tickets** to configure the Taskboard. You need the **Owner** or **Admin** role to make changes. Agents can view these settings but not edit them.
+
+Changes to the prefix and the order of statuses use the save bar. Click **Save & apply** to keep them, or **Reset** to undo.
+
+## Ticket prefix
+
+The prefix appears before every ticket number, such as `TKT-42`. The default is `TKT`.
+
+Enter 3 or 4 letters from A to Z. A preview shows how your tickets will look, for example **Tickets display as TKT-42**.
+
+<Note>
+  Changing the prefix also changes how existing tickets are displayed. Ticket numbers stay the same.
+</Note>
+
+## Ticket types
+
+Ticket types describe the kinds of work you track, such as **Bug**, **Refund request**, or **Feature request**. New workspaces have no ticket types, so add at least one before your team creates tickets.
+
+### Add a ticket type
+
+<Steps>
+  <Step title="Open the form">
+    Click **New ticket type**.
+  </Step>
+  <Step title="Describe it">
+    Choose an icon, enter a **Name**, and add an optional description of up to 255 characters.
+  </Step>
+  <Step title="Choose customer visibility">
+    - **Internal**: only your team sees tickets of this type.
+    - **Shareable**: updates on these tickets can be shared with the customer.
+  </Step>
+  <Step title="Save">
+    Save the type. It appears in the ticket type list and on the Taskboard.
+  </Step>
+</Steps>
+
+### Edit or delete a ticket type
+
+Click a type in the list to edit it. You can delete a type only when no tickets use it.
+
+## Statuses
+
+Statuses are the steps a ticket moves through. Each status belongs to a stage: **To do**, **In progress**, or **Complete**. On the board, each stage is a column.
+
+New workspaces start with these statuses:
+
+| Stage | Statuses |
+| --- | --- |
+| **To do** | Submitted |
+| **In progress** | In Progress, Waiting on Customer, Waiting on Team |
+| **Complete** | Resolved |
+
+### Add a status
+
+Click **Add status** under a stage. Enter a **Name**, such as `In review`, and pick a **Color**: Blue, Amber, Green, Red, Violet, Orange, Pink, or Gray.
+
+You can't move a status to another stage later. To change the stage, create a new status there and delete the old one.
+
+### Reorder statuses
+
+Drag a status up or down within its stage, then click **Save & apply**. When you drag a ticket to a column on the board, it takes the first status in that stage.
+
+### Delete a status
+
+When you delete a status, choose another status in **Move tickets to**. ArcStack moves every ticket that had the deleted status there.

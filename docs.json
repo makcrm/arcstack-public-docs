@@ -74,9 +74,24 @@
             "tab": "Taskboard",
             "groups": [
               {
-                "group": "Overview",
+                "group": "Get started",
                 "pages": [
-                  "en/taskboard/overview"
+                  "en/taskboard/overview",
+                  "en/taskboard/create-tickets",
+                  "en/taskboard/tickets-from-conversations"
+                ]
+              },
+              {
+                "group": "Work with tickets",
+                "pages": [
+                  "en/taskboard/work-on-tickets",
+                  "en/taskboard/board-and-table"
+                ]
+              },
+              {
+                "group": "Configure",
+                "pages": [
+                  "en/taskboard/settings"
                 ]
               }
             ]

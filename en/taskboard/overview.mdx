@@ -1,8 +1,70 @@
 ---
-title: "Overview"
-description: "Organize and track work with the ArcStack Taskboard."
+title: "Taskboard overview"
+description: "Track follow-up work with tickets, from your first triage to resolution."
 ---
 
-<Note>
-  Documentation for this section is coming soon.
-</Note>
+The Taskboard is where your team tracks work that takes more than a single reply: a bug to fix, a refund to process, a feature request to follow up on. Each piece of work is a ticket. A ticket has a type, a status, an assignee, and can link to the customer conversations it came from.
+
+Open it by clicking **Tickets** in the sidebar.
+
+## How the Taskboard is laid out
+
+The left column holds your sections and shortcuts:
+
+| Section | What it shows |
+| --- | --- |
+| **My Tickets** | Tickets assigned to you. This is where the Taskboard opens. |
+| **All Tickets** | Every ticket in the workspace. |
+| **Created by Me** | Tickets you created. |
+| **Unassigned** | Tickets nobody owns yet. |
+
+Below the sections:
+
+- **Pinned** lists tickets you pinned for quick access.
+- **To Dos** lists your open tickets. Use the **…** menu to choose how many appear, from 5 to 100.
+- **Ticket Types** lists your types. Click one to see only tickets of that type, or drag them to reorder the list.
+
+The main area shows tickets as a [table or a board](/en/taskboard/board-and-table).
+
+## Ticket numbers
+
+Every ticket gets a number with your workspace prefix, such as `TKT-42`. You can change the prefix in [Taskboard settings](/en/taskboard/settings).
+
+## Statuses and stages
+
+Every status belongs to one of three stages:
+
+| Stage | Meaning | Default statuses |
+| --- | --- | --- |
+| **To do** | New or unstarted tickets waiting to be picked up. | Submitted |
+| **In progress** | Tickets being worked on or waiting on someone. | In Progress, Waiting on Customer, Waiting on Team |
+| **Complete** | Tickets that have been resolved or closed. | Resolved |
+
+Owners and admins can add, rename, and reorder statuses. See [Taskboard settings](/en/taskboard/settings#statuses).
+
+## Roles
+
+| Action | Owner | Admin | Agent |
+| --- | --- | --- | --- |
+| Create, edit, and assign tickets | ✓ | ✓ | ✓ |
+| Delete tickets | ✓ | ✓ | |
+| Manage ticket types, statuses, and the ticket prefix | ✓ | ✓ | |
+
+On the Free plan, the number of tickets you can store is limited. When you reach the limit, **Create ticket** is turned off until you upgrade. See [Billing and plans](/en/dashboard/billing).
+
+## Next steps
+
+<CardGroup cols={2}>
+  <Card title="Create a ticket" icon="plus" href="/en/taskboard/create-tickets">
+    Add a ticket from the Taskboard.
+  </Card>
+  <Card title="Tickets from conversations" icon="message" href="/en/taskboard/tickets-from-conversations">
+    Turn a customer conversation into follow-up work.
+  </Card>
+  <Card title="Work on a ticket" icon="pen" href="/en/taskboard/work-on-tickets">
+    Edit, discuss, and resolve tickets.
+  </Card>
+  <Card title="Board and table views" icon="table-columns" href="/en/taskboard/board-and-table">
+    Organize, filter, and update tickets in bulk.
+  </Card>
+</CardGroup>

@@ -1,0 +1,81 @@
+---
+title: "Board and table views"
+description: "Organize tickets on a board or in a table, filter them, and update many at once."
+---
+
+Switch between **Table** and **Board** with the pills at the top of the Taskboard.
+
+## Find tickets
+
+### Search
+
+Press <kbd>⌘</kbd> + <kbd>K</kbd> (Mac) or <kbd>Ctrl</kbd> + <kbd>K</kbd> (Windows), or click the search button, to search tickets by title.
+
+### Filters
+
+Use the filter bar to narrow the list:
+
+| Filter | Options |
+| --- | --- |
+| **Status** | Any of your statuses. |
+| **Type** | Any of your ticket types. |
+| **Assignee** | Any teammate, or **Unassigned**. |
+| **Created by** | Any teammate. |
+| **Visibility** | **Internal** or **Customer-facing**. |
+| **Created** / **Updated** | **Today**, **Last 7 days**, **Last 30 days**, or **Last 90 days**. |
+
+To jump to a ticket, type its title or number in **Filter by title or ID**. You can type `42`, `#42`, or `TKT-42`. Click **Clear all** to remove every filter.
+
+## Board view
+
+The board has one column per stage: **To do**, **In progress**, and **Complete**.
+
+- **Move a ticket to another stage**: drag its card to another column. The ticket takes the first status in that stage. To pick a specific status, use the card's **…** menu instead.
+- **Reorder cards**: drag a card up or down within a column.
+- **Reorder columns**: drag a column by its grip.
+- **Create a ticket in a stage**: click **+** at the top of the column.
+- **Change card size**: choose **Normal cards** or **Wide cards**.
+
+Each card's **…** menu has **Open**, **Change status**, **Assign**, **Copy link**, **Pin**, and **Delete**.
+
+<Tip>
+  You can move cards with the keyboard. Focus a card, press <kbd>Space</kbd> to pick it up, use the arrow keys to move it, and press <kbd>Space</kbd> again to drop it. Press <kbd>Esc</kbd> to cancel.
+</Tip>
+
+## Table view
+
+The table lists tickets with these columns: **ID**, **Title**, **Status**, **Type**, **Visibility**, **Assigned to**, **Created by**, **Created**, **Last edited by**, and **Updated**.
+
+- Click the **ID**, **Created**, or **Updated** header to sort.
+- Drag the edge of a header to resize the column.
+- Click **Load more...** at the bottom to see more tickets.
+
+### Table settings
+
+Open **Table settings** to change how the table looks:
+
+| Setting | Options |
+| --- | --- |
+| **Group by** | **None** or **Status**. |
+| **Sort by** | **Updated**, **Created**, or **ID**. |
+| **Order** | **Newest first** or **Oldest first**. |
+| **Columns** | Show or hide any column except ID and Title. **Last edited by** is hidden by default. |
+
+## Update tickets in bulk
+
+<Steps>
+  <Step title="Select tickets">
+    In the table, tick the checkbox next to each ticket. Shift-click to select a range, or use the checkbox in the header to select all.
+  </Step>
+  <Step title="Choose an action">
+    In the bar that appears, choose **Change status**, **Reassign**, or **Delete**.
+  </Step>
+</Steps>
+
+## Delete tickets
+
+Owners and admins can delete tickets from a card's **…** menu or from the bulk action bar. ArcStack asks you to confirm first.
+
+<Warning>
+  Deleting a ticket is permanent and can't be undone.
+</Warning>
