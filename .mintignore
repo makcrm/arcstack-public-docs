@@ -1,9 +1,113 @@
 # Mintlify automatically ignores these files and directories:
 # .git, .github, .claude, .agents, .idea, node_modules,
 # README.md, LICENSE.md, CHANGELOG.md, CONTRIBUTING.md
+# Everything below is kept off the published site as well.
 
 # Draft content
 drafts/
 *.draft.mdx
+*.private.md
+*.private.mdx
+notes/
+
+# Claude and agent instructions
 CLAUDE.md
+CLAUDE.local.md
 AGENTS.md
+.cursor/
+.windsurf/
+.codex/
+.herdr/
+.mcp.json
+
+# Environment files
+.env
+.env.*
+*.env
+.envrc
+.dev.vars
+
+# Secrets, keys and certificates
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.gpg
+*.asc
+*.age
+id_rsa*
+id_ed25519*
+id_ecdsa*
+*.ppk
+.ssh/
+secrets/
+secrets.*
+*.secret
+*.secrets
+credentials
+credentials.*
+*credentials*.json
+service-account*.json
+*-sa.json
+token.json
+.netrc
+.npmrc
+.yarnrc.yml
+.pypirc
+.aws/
+.gcloud/
+.azure/
+.kube/
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+.htpasswd
+
+# Local data, exports and logs
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.sql.gz
+*.csv
+*.har
+*.bak
+*.backup
+*.orig
+*.tmp
+*.log
+tmp/
+temp/
+logs/
+
+# OS and editor files
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+.vscode/
+.fleet/
+.zed/
+*.swp
+*.swo
+*~
+
+# Build output and caches
+.mintlify/
+.cache/
+.next/
+dist/
+build/
+out/
+.vercel
+.worktrees/
+
+# Repo files that aren't help pages
+.gitignore
+.mintignore
