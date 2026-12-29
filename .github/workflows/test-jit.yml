@@ -4,7 +4,9 @@ on: workflow_dispatch
 
 jobs:
   test:
-    runs-on: arcstack-jit
+    runs-on:
+      group: mez-runners
+      labels: arcstack-jit
     steps:
       - name: Verify runner
         run: |
