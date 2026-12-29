@@ -21,7 +21,7 @@ The snippet looks like this, with your own workspace ID in place of `YOUR_WORKSP
 ```html
 <script>
   window.arcstackSettings = { workspace_id: "YOUR_WORKSPACE_ID" };
-  (function () {var a=(window.Arcstack=window.Arcstack||function(){(a.q=a.q||[]).push(arguments)});var s=document.createElement("script");s.src="https://d13lo4m40rmjc.cloudfront.net/widget.js";s.async=true;document.head.appendChild(s);})();
+  (function () {var a=(window.Arcstack=window.Arcstack||function(){(a.q=a.q||[]).push(arguments)});var s=document.createElement("script");s.src="https://cdn.arcstack.ca/widget.js";s.async=true;document.head.appendChild(s);})();
 </script>
 ```
 
@@ -59,6 +59,19 @@ If the launcher doesn't appear:
 
 - Make sure the snippet is on the page you're viewing.
 - If you added allowed origins, make sure your site's origin is on the list. See [Restrict allowed origins](/en/chat-widget/allowed-origins).
+
+## If your site has a Content Security Policy
+
+Skip this if you don't know what it is, since most sites don't have one. If your site sends a `Content-Security-Policy` header, allow these addresses:
+
+| Directive | Address | Used for |
+| --- | --- | --- |
+| `script-src` | `https://cdn.arcstack.ca` | Loading the widget |
+| `connect-src` | `https://api.arcstack.ca` | Settings and messages |
+| `connect-src` | `wss://ws.arcstack.ca` | Live updates |
+| `connect-src`, `img-src` | `https://*.s3.us-east-2.amazonaws.com` | Attachments, logos, and photos |
+
+The snippet is an inline script and the widget adds its own styles, so your policy must allow those too.
 
 ## Control the widget from your code
 

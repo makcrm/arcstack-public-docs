@@ -16,7 +16,7 @@ The ArcStack API gives you programmatic access to a workspace. With a personal a
 Send requests to the base URL supplied with your token. The production base URL is:
 
 ```text
-https://d3tl1nuyq9i3ha.cloudfront.net
+https://api.arcstack.ca
 ```
 
 All paths in these docs start with `/v1`. Request and response bodies use JSON.
@@ -34,7 +34,7 @@ All paths in these docs start with `/v1`. Request and response bodies use JSON.
     Call `GET /v1/me` to confirm the workspace and see which permissions the token has.
 
     ```bash
-    ARCSTACK_API_URL=https://d3tl1nuyq9i3ha.cloudfront.net
+    ARCSTACK_API_URL=https://api.arcstack.ca
     curl --fail-with-body --silent --show-error \
       "$ARCSTACK_API_URL/v1/me" \
       -H "Authorization: Bearer $ARCSTACK_TOKEN"
