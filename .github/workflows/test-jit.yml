@@ -1,0 +1,12 @@
+name: Test JIT Runner
+
+on: workflow_dispatch
+
+jobs:
+  test:
+    runs-on: arcstack-jit
+    steps:
+      - name: Verify runner
+        run: |
+          echo "JIT runner is working!"
+          uname -
