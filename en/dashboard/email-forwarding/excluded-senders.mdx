@@ -28,16 +28,16 @@ Open a recent email of each kind in Gmail and copy the domain after the **@**:
 
 A company can send from its main domain and from subdomains:
 
-| Level | Example sender | Condition |
-| --- | --- | --- |
-| Root domain | `hello@example.com` | `-from:(@example.com)` |
-| Subdomain | `hello@mail.example.com` | `-from:(@mail.example.com)` |
-| Nested subdomain | `hello@updates.mail.example.com` | `-from:(@updates.mail.example.com)` |
+| Level | Example sender |
+| --- | --- |
+| Root domain | `hello@example.com` |
+| Subdomain | `hello@mail.example.com` |
+| Nested subdomain | `hello@news.mail.example.com` |
 
 Gmail doesn't say whether excluding a root domain also excludes its subdomains. Add each one you know about, then test with a new email from each:
 
-```text
--from:(@example.com) -from:(@mail.example.com) -from:(@updates.mail.example.com)
+```text wrap
+-from:(@example.com) -from:(@mail.example.com) -from:(@news.mail.example.com)
 ```
 
 ## Next step
