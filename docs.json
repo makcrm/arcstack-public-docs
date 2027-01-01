@@ -44,7 +44,17 @@
               {
                 "group": "Channels",
                 "pages": [
-                  "en/dashboard/email"
+                  "en/dashboard/email",
+                  {
+                    "group": "Email forwarding",
+                    "pages": [
+                      "en/dashboard/email-forwarding/overview",
+                      "en/dashboard/email-forwarding/dedicated-mailbox",
+                      "en/dashboard/email-forwarding/gmail-filter",
+                      "en/dashboard/email-forwarding/excluded-senders",
+                      "en/dashboard/email-forwarding/manage-filter"
+                    ]
+                  }
                 ]
               }
             ]

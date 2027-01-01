@@ -1,0 +1,42 @@
+---
+title: "Manage your Gmail filter"
+sidebarTitle: "Manage your filter"
+description: "Edit, remove, or troubleshoot the filter that forwards email to ArcStack."
+---
+
+In Gmail on a computer, go to **Settings → See all settings → Filters and Blocked Addresses**. Your filter is the one with the `-from:` conditions that forwards to your ArcStack address.
+
+## Edit the filter
+
+<Steps>
+  <Step title="Open the filter">
+    Click **edit** next to the filter.
+  </Step>
+  <Step title="Change the senders">
+    In **Has the words**:
+
+    - **To exclude a sender**, add a space and a new condition, such as `-from:(@newdomain.com)`.
+    - **To forward a sender again**, delete its condition. Also check for a related root domain or subdomain.
+  </Step>
+  <Step title="Save">
+    Click **Continue**. Check that **Forward it to** is still selected with your ArcStack address, then click **Update filter**.
+  </Step>
+</Steps>
+
+Changes only apply to new emails.
+
+## Remove the filter
+
+Click **delete** next to the filter and confirm. Gmail stops forwarding to ArcStack unless another filter does, or forwarding for all email is on.
+
+To disconnect the address from ArcStack too, see [Remove your email](/en/dashboard/email#remove-your-email).
+
+## Troubleshooting
+
+| Problem | What to do |
+| --- | --- |
+| An excluded email reached ArcStack | Check the sender's full address and [add its exact domain or subdomain](/en/dashboard/email-forwarding/excluded-senders#cover-subdomains). Then look for another filter that forwards to ArcStack, and check that **Disable forwarding** is selected. |
+| A customer's email didn't reach ArcStack | Look in Gmail's **Spam** folder. Then check that the sender doesn't match a condition, and that your [ArcStack plan](/en/dashboard/billing) is active. |
+| ArcStack can't verify forwarding | Check that the filter doesn't exclude `arcstack.ca`, then click **Try again** in ArcStack. |
+| Your ArcStack address isn't under **Forward it to** | Go to **Forwarding and POP/IMAP** and check that the address is added and confirmed. |
+| Gmail doesn't show forwarding settings | Your Google Workspace admin may have turned them off. Ask them to [allow automatic forwarding](https://knowledge.workspace.google.com/admin/gmail/let-users-automatically-forward-their-own-gmail-emails). |
