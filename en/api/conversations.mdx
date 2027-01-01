@@ -100,7 +100,7 @@ Sends a customer-facing reply in chat or email. Returns `201` with the new `part
   A fresh UUID for each reply. See [Idempotency](/en/api/idempotency).
 </ParamField>
 <ParamField body="body" type="string" required>
-  Plain text, 1–5,000 characters after trimming.
+  Plain text, 1 to 5,000 characters after trimming.
 </ParamField>
 
 ```bash
@@ -126,7 +126,7 @@ Adds a note that only your team can see. Returns `201` with the new `part`.
   A fresh UUID for each note. See [Idempotency](/en/api/idempotency).
 </ParamField>
 <ParamField body="body" type="string" required>
-  Plain text, 1–5,000 characters after trimming. To mention a teammate, insert `@[<userId>]` with an ID from [`GET /v1/members`](/en/api/account#list-members).
+  Plain text, 1 to 5,000 characters after trimming. To mention a teammate, insert `@[<userId>]` with an ID from [`GET /v1/members`](/en/api/account#list-members).
 </ParamField>
 
 ```json

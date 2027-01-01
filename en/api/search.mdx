@@ -39,7 +39,7 @@ Use the search endpoints when a list filter isn't enough, such as matching messa
 | `>`, `<` | `createdAt`, `updatedAt`, `waitingSince` | `createdAt`, `lastActiveAt`, `lastMessageAt` |
 
 - `~` is a case-insensitive substring match. A `parts.body` search needs at least three characters.
-- `IN` and `NIN` take arrays of 1–50 values.
+- `IN` and `NIN` take arrays of 1 to 50 values.
 - Pass timestamps as ISO 8601 strings with a time zone.
 - To match a missing or present `assignedAgentId` or `customerId`, compare it with `null` using `=` or `!=`.
 - Searchable conversation sources are `CHAT`, `EMAIL`, `API`, `PHONE`, `SOCIAL`, and `OTHER`.

@@ -9,12 +9,12 @@ When a request fails, check the HTTP status and the `code` and `error` fields in
 
 | Status | What to check |
 | --- | --- |
-| `400` | Check parameter names, field values, and cursor encoding. The API rejects unrecognized fields in validated bodies and query strings. |
+| `400` | Check parameter names, field values, and cursor encoding. The API rejects fields it doesn't recognize. |
 | `401` | The token is missing, invalid, or expired. Confirm the base URL and the bearer header. |
 | `403` | If the token still works, check `GET /v1/me` for its effective permissions. The workspace also needs API access enabled and an active paid subscription. |
-| `404` | Check the path and IDs. A resource in another workspace is inaccessible with this token. |
-| `422` | Read the error code. Examples include a channel that can't accept API replies, invalid mentions, and reuse of an idempotency key for a different request. |
-| `429` | Wait for the duration in `Retry-After` before retrying. |
+| `404` | Check the path and IDs. A token can't reach anything in another workspace. |
+| `422` | Read the error code. For example, the channel can't take API replies, a mention is invalid, or you reused an idempotency key for a different request. |
+| `429` | Wait as long as `Retry-After` says, then try again. |
 
 ## Rate limits
 
