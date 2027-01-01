@@ -1,0 +1,58 @@
+---
+title: "Forward with a Gmail filter"
+sidebarTitle: "Gmail filter"
+description: "Forward a mixed mailbox without the codes, receipts, and newsletters."
+---
+
+This filter forwards every new email except those from senders you exclude. Excluded emails still arrive in Gmail.
+
+<Warning>
+  Anything you don't exclude is forwarded, including personal and internal email. If that's a lot, [use a dedicated mailbox](/en/dashboard/email-forwarding/dedicated-mailbox) instead.
+</Warning>
+
+Already forwarding all your email to ArcStack? Skip steps 1, 2, and 6.
+
+<Steps>
+  <Step title="Get your ArcStack forwarding address">
+    Follow [Connect your email](/en/dashboard/email) until you reach **Forward incoming email**, then copy the forwarding address.
+  </Step>
+  <Step title="Add the address to Gmail">
+    On a computer, open Gmail and go to **Settings → See all settings → Forwarding and POP/IMAP**. Click **Add a forwarding address** and enter the address you copied.
+
+    Google sends a confirmation email to your ArcStack inbox. Open it from **All Inbox** and click the link.
+  </Step>
+  <Step title="Turn off forwarding for all email">
+    Back in Gmail, refresh the page. Select **Disable forwarding** and click **Save Changes**.
+
+    <Note>
+      This setting stays on **Disable forwarding** after you create the filter. It only controls forwarding for all email, and your filter works separately.
+    </Note>
+  </Step>
+  <Step title="Enter the senders to exclude">
+    In the Gmail search bar, click the **Show search options** icon. In **Has the words**, enter the [senders to exclude](/en/dashboard/email-forwarding/excluded-senders):
+
+    ```text wrap
+    -from:(@github.com) -from:(@notion.com) -from:(@vercel.com)
+    ```
+
+    Click **Search** and check that the results only show emails you want in ArcStack.
+
+    <Tip>
+      If customers write to an alias of your mailbox, such as `support@yourcompany.com`, also enter the alias in **To**. Then only email sent to the alias is forwarded.
+    </Tip>
+  </Step>
+  <Step title="Create the filter">
+    Click **Show search options** again, then **Create filter**. Check **Forward it to**, choose your ArcStack address, and click **Create filter**.
+  </Step>
+  <Step title="Verify it in ArcStack">
+    Go to **Settings → Workspace → Integrations → Email**, open your domain, and click **Finish setup**. Then click **Send verification email** and wait for **Email connected**.
+  </Step>
+  <Step title="Test the filter">
+    The filter only applies to new emails, so wait for one of each:
+
+    - **From an excluded sender:** it arrives in Gmail only.
+    - **From anyone else:** it arrives in Gmail and ArcStack.
+  </Step>
+</Steps>
+
+Need to change something later? See [Manage your Gmail filter](/en/dashboard/email-forwarding/manage-filter).

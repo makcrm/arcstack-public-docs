@@ -1,0 +1,45 @@
+---
+title: "Choose senders to exclude"
+sidebarTitle: "Excluded senders"
+description: "Write the conditions that keep emails out of ArcStack."
+---
+
+Add one condition for each sender to your filter's **Has the words** field, with a space between them.
+
+| To exclude | Enter |
+| --- | --- |
+| Everyone at a domain | `-from:(@github.com)` |
+| One address | `-from:(receipts@example.com)` |
+
+<Warning>
+  Don't exclude `arcstack.ca`. ArcStack sends the email that verifies your forwarding from this domain.
+</Warning>
+
+## Find the senders
+
+Open a recent email of each kind in Gmail and copy the domain after the **@**:
+
+- Sign-in codes and security alerts
+- Receipts and invoices
+- Newsletters and product updates
+- Notifications from tools your team uses
+
+## Cover subdomains
+
+A company can send from its main domain and from subdomains:
+
+| Level | Example sender |
+| --- | --- |
+| Root domain | `hello@example.com` |
+| Subdomain | `hello@mail.example.com` |
+| Nested subdomain | `hello@news.mail.example.com` |
+
+Gmail doesn't say whether excluding a root domain also excludes its subdomains. Add each one you know about, then test with a new email from each:
+
+```text wrap
+-from:(@example.com) -from:(@mail.example.com) -from:(@news.mail.example.com)
+```
+
+## Next step
+
+[Create the filter](/en/dashboard/email-forwarding/gmail-filter), or [add these senders to a filter you already have](/en/dashboard/email-forwarding/manage-filter#edit-the-filter).
